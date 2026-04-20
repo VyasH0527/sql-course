@@ -6,9 +6,20 @@ This lists 44 patients admitted to London hospitals over 5 days between Feb 26th
 */
 
 SELECT
-	*
+	ps.PatientId
+	, ps.AdmittedDate
+	, ps.DischargeDate
+	, DATEADD(week, -2, ps.AdmittedDate) AS reminderDate
+	, DATEADD(MONTH, 3, ps.DischargeDate) AS appointmentdate
+	
+	, ps.Hospital
+	, ps.Ward
 FROM
-	PatientStay ps ;
+	PatientStay ps
+WHERE ps.Hospital IN ( 'Kingston' , 'pruh')
+	AND ps.Ward LIKE '%surgery'
+	AND ps.AdmittedDate BETWEEN '2024-02-27' AND '2024-03-01'
+ORDER BY ps.AdmittedDate ASC, ps.DischargeDate ASC
 
 /*
 1. Filter the list the patients to show only those  -
